@@ -28,7 +28,7 @@ Clean only the host workspace. For cleanup on the phone, follow the phase 3 gate
      - reproducible packages: deletable when hashes are recorded and re-acquisition is credible — state how.
      - reference copies: deletable when re-acquirable; "findable again" is a claim to check.
      - harvest blobs: deletable only when no tracked package references the file/hash, and a redacted copy exists or the operator condemns them.
-     - PROTECTED — device-unique private material, irreplaceable evidence, git time capsules: never proposed, never batch-approved. Removal is a separate per-item operator decision outside this run.
+     - PROTECTED — device-unique private material, irreplaceable evidence, git time capsules: never proposed for removal, never batch-approved. Removal is a separate per-item operator decision outside this run.
      - manifest removal conditions: met = evidence; unmet = keep.
    - **Strays** — root-level packages/dumps/images: relocate into the right `artifacts/` class plus a manifest row, not deletion.
 
@@ -38,10 +38,12 @@ Clean only the host workspace. For cleanup on the phone, follow the phase 3 gate
    - A hit means keep; updating a stale reference is part of the plan, never silent.
    - Store closures: ask the package manager who consumes a path; the recovery closure is always a consumer.
    - Record what was checked per "unused" verdict — that record is the proposal's evidence column.
+   - **For cited evidence, prefer lossless filesystem byte-range deduplication to deletion.** Keep every path and original byte. On a filesystem that supports it, propose sharing only byte-compared identical ranges among retained files in the same privacy class, with pre-operation file hashes. Include whole copies and ranges embedded in disk images; skip near matches. This does not authorize replacing files with hard links or deduplicating across privacy boundaries.
 
-4. **Propose, confirm per item.** Table: item, class, action (delete / unlink+GC / relocate / keep), measured size, evidence, cost if wrong. Include totals split by mechanism and a kept-and-large list (protected, current deployment, recovery path). Ask; wait. Blanket "delete everything" is refused; silence or a partial answer leaves unconfirmed items in place. Disk changed since step 1 ⇒ re-measure, re-propose.
+4. **Propose, confirm per item.** Table: item, class, action (delete / unlink+GC / relocate / deduplicate / keep), measured size, evidence, cost if wrong. Include totals split by mechanism and a kept-and-large list (protected, current deployment, recovery path). Ask; wait. Blanket "delete everything" is refused; silence or a partial answer leaves unconfirmed items in place. Disk changed since step 1 ⇒ re-measure, re-propose.
 
 5. **Execute in order.** Relocations + manifest edits → stale/dangling links, approved logs, build outputs → base trees last, after every consumer pin naming them is re-pointed and re-locked → store content only via the package manager's scoped reclamation of unreachable paths. Never manual store deletion; never blanket GC that can eat the protected recovery closure — pin every closure that must survive reclamation (the recorded recovery path, the deployed system, the known-good rollback) as an explicit package-manager GC root, in a recorded location named for its purpose, and verify every pin still resolves after; on unsure GC flags `find-docs` the tool's docs, else its manual. Mid-run discoveries return to step 4.
+   - Execute approved deduplication separately from deletion. Use filesystem-native sharing that verifies byte equality; do not rewrite evidence in place. Recheck all affected paths and full hashes against the pre-operation record before continuing.
 
 6. **Verify.**
 
@@ -51,3 +53,4 @@ Clean only the host workspace. For cleanup on the phone, follow the phase 3 gate
    - **Paths:** manifest old→new map updated; no doc, script or lock names a missing path; no dangling result link remains in the swept roots — a dead symlink is a removal that did not happen.
 
 7. **Report freed space.** Persist the report as a file in the project's records, not only in conversation — a session ends, and the next run must not need archaeology to learn what was removed, freed, kept, and why. `df` after versus before plus per-item accounting; explain deltas (shared store closures, GC over- or under-estimate). List removed (sizes), relocated (old→new), kept and why, manifest and lock changes, declined GC with estimated yield, and any assumption the numbers proved wrong.
+   - For extent sharing, report the actual `df` delta separately from logical file sizes and package-manager estimates. One run shared 177 of 223 planned ranges, preserved all 152 recorded file hashes, and reclaimed 95.7 GiB without removing evidence paths.

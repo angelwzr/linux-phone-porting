@@ -1,44 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="314" viewBox="0 0 400 314" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="344" viewBox="0 0 900 344" role="img" aria-labelledby="title description">
   <title id="title">The four phases of phone porting</title>
-  <desc id="desc">Set up the port. For a failure, capture evidence before research; for a new capability, go straight from setup to research. Research-only work ends with a host-only gate report. Otherwise, test and verify after authorization and gate checks. A refuted trial returns to research.</desc>
+  <desc id="description">After setup, a new capability goes straight to research; an existing failure goes through evidence capture first. Research-only work ends with a host-only report. Testing requires a passing gate and current authorization. Accept after verification, or return to research if the trial refutes the hypothesis.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M0 0L8 4L0 8Z" fill="#758195"/>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#6b7d99"/>
     </marker>
   </defs>
-  <g fill="none" stroke="#758195" stroke-width="2" marker-end="url(#arrow)">
-    <path d="M113 52V90"/>
-    <path d="M113 134V172"/>
-    <path d="M113 216V254"/>
-    <path d="M214 30H389V182H214"/>
-    <path d="M214 194H240"/>
-    <path d="M214 283H389V206H214"/>
+
+  <g fill="none" stroke="#6b7d99" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path id="setup-to-research" d="M224 127H345"/>
+    <path id="setup-to-evidence" d="M120 172V235"/>
+    <path id="evidence-to-research" d="M224 281H283V155H345"/>
+    <path id="research-to-report" d="M450 172V235"/>
+    <path id="research-to-trial" d="M554 127H687"/>
+    <path id="trial-to-acceptance" d="M786 172V235"/>
+    <path id="trial-to-research" d="M786 82V42H450V81" stroke-dasharray="6 4"/>
   </g>
-  <g fill="#eaf0f7" stroke="#758195">
-    <rect x="12" y="8" width="202" height="44" rx="8"/>
-    <rect x="12" y="90" width="202" height="44" rx="8"/>
-    <rect x="12" y="172" width="202" height="44" rx="8"/>
-    <rect x="12" y="254" width="202" height="52" rx="8"/>
+
+  <g fill="#eaf1ff" stroke="#6b7d99" stroke-width="1.5">
+    <rect x="16" y="82" width="208" height="90" rx="10"/>
+    <rect x="16" y="236" width="208" height="90" rx="10"/>
+    <rect x="346" y="82" width="208" height="90" rx="10"/>
+    <rect x="688" y="82" width="196" height="90" rx="10"/>
   </g>
-  <g fill="#203048" font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
-    <text x="113" y="36">0 · Set up the port</text>
-    <text x="113" y="118">1 · Capture evidence</text>
-    <text x="113" y="200">2 · Research</text>
-    <text x="113" y="276">3 · Test and verify</text>
-  </g>
+  <rect x="346" y="236" width="208" height="90" rx="10" fill="#f0f3f8" stroke="#6b7d99" stroke-width="1.5"/>
+  <rect x="688" y="236" width="196" height="90" rx="10" fill="#e6f4ec" stroke="#528066" stroke-width="1.5"/>
+
   <g fill="#f0f3f8">
-    <rect x="32" y="60" width="65" height="22" rx="4"/>
-    <rect x="13" y="224" width="84" height="22" rx="4"/>
-    <rect x="229" y="42" width="113" height="22" rx="4"/>
-    <rect x="248" y="183" width="129" height="22" rx="4"/>
-    <rect x="226" y="248" width="151" height="22" rx="4"/>
+    <rect x="226" y="98" width="118" height="22" rx="5"/>
+    <rect x="130" y="192" width="118" height="24" rx="5"/>
+    <rect x="460" y="192" width="113" height="24" rx="5"/>
+    <rect x="565" y="83" width="112" height="34" rx="5"/>
+    <rect x="557" y="137" width="128" height="22" rx="5"/>
+    <rect x="649" y="192" width="131" height="24" rx="5"/>
+    <rect x="534" y="10" width="168" height="23" rx="5"/>
   </g>
-  <g fill="#203048" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
-    <text x="64.5" y="75">Failure</text>
-    <text x="55" y="239">Gates pass</text>
-    <text x="285.5" y="57">New capability</text>
-    <text x="312.5" y="198">Host-only report</text>
-    <text x="301.5" y="263">Refuted: research again</text>
-    <text x="113" y="293">One authorized change</text>
+
+  <g fill="#16263f" font-family="system-ui, sans-serif" text-anchor="middle">
+    <g font-size="20" font-weight="650">
+      <text x="120" y="114">0 · Set up</text>
+      <text x="120" y="268">1 · Evidence</text>
+      <text x="450" y="114">2 · Research</text>
+      <text x="786" y="114">3 · Test &amp; verify</text>
+      <text x="450" y="275">Host-only report</text>
+      <text x="786" y="268">Accept</text>
+    </g>
+    <g font-size="15">
+      <text x="120" y="138">Confirm target + scope<tspan x="120" dy="19">Backup + recovery</tspan></text>
+      <text x="120" y="292">Capture the failing run<tspan x="120" dy="19">Verify what actually ran</tspan></text>
+      <text x="450" y="138">Check sources and gaps<tspan x="450" dy="19">Rank hypotheses</tspan></text>
+      <text x="786" y="138">Test one change<tspan x="786" dy="19">Verify at runtime</tspan></text>
+      <text x="450" y="301">No device actions</text>
+      <text x="786" y="292">Keep a rollback path<tspan x="786" dy="19">Clean up only if safe</tspan></text>
+    </g>
+    <g font-size="13" font-weight="600">
+      <text x="285" y="114" font-size="12">New capability</text>
+      <text x="189" y="209">Existing failure</text>
+      <text x="516.5" y="209">Research only</text>
+      <text x="621" y="97">Gate passes<tspan x="621" dy="15">+ authorized</tspan></text>
+      <text x="621" y="153">Stop if blocked</text>
+      <text x="714.5" y="209">Runtime verified</text>
+      <text x="618" y="26">Hypothesis refuted</text>
+    </g>
   </g>
 </svg>

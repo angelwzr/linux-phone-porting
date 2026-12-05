@@ -6,13 +6,13 @@
 
 An agent skill for bringing up mainline Linux on phones and tablets. A build, flash, and boot can take 5–10 minutes. Gather evidence before you spend a boot on a guess.
 
-**Contents:** [Why](#why-this-workflow) · [Install](#install) · [Requirements](#requirements) · [Update the skill](#updating) · [Workflow](#the-four-phases) · [Examples](#examples) · [Commands](#commands) · [Workspace](#recommended-folder-structure) · [Achievements](#achievements) · [Changelog](#changelog)
+**Contents:** [Why](#why-this-workflow) · [Install](#install) · [Requirements](#requirements) · [Update the skill](#updating) · [Workflow](#the-four-phases) · [Examples](#examples) · [Commands](#commands) · [Workspace](#recommended-folder-structure) · [Changelog](#changelog)
 
 ## Why this workflow
 
 - **Save stock evidence before flashing.** The original board description, firmware layout, and vendor configuration tell you how this variant was set up. A sibling phone's device tree can be a useful lead, but it cannot stand in for the board on your bench.
 - **Verify what ran before diagnosing it.** A build log tells you what the host produced. Readback and runtime evidence tell you what reached the device and how far it got. If you cannot verify either, report the gap instead of treating an untested change as a failed fix.
-- **Test one change before spending another boot.** Write down the result that would disprove the hypothesis. Use a host or runtime check when it can answer the question; save a flash for what actually needs it. Four consecutive rebuilds on one port failed on unchecked missing symbols. The skill now asks you to check patches, symbols, and Kconfig and compile the affected units before a full rebuild.
+- **Test one change before spending another boot.** Write down the result that would disprove the hypothesis. Use a host or runtime check when it can answer the question; save a flash for what actually needs it. Before a full rebuild, check patches, symbols, and Kconfig, then compile the affected units. If booting regresses, first replay the exact last passing payload by hash with a fresh trial identity.
 
 ## Install
 
@@ -75,11 +75,11 @@ Between hardware sessions, run `/linux-phone-porting-update` or give your agent 
 
 Existing links follow the shared checkout. A new command file needs a new link; the wildcard used at install time does not add links later. The updater checks directories that already expose the command bundle and skips link reconciliation for a skill-only install. It reports a partial update if Git advanced but the link check failed.
 
-For older installs without the updater, use the [current upstream instructions](https://github.com/angelwzr/linux-phone-porting/blob/main/commands/linux-phone-porting-update.md). Restart the agent session after updating so the skill and commands load from the same revision.
+Restart the agent session after updating so the skill and commands load from the same revision.
 
 ## The four phases
 
-![Four phases: set up the port, capture evidence for a failure, research, then test and verify. A new capability goes from setup to research. Research-only work ends with a host-only gate report. A refuted trial returns to research.](workflow.svg)
+<a href="workflow.svg"><img src="workflow.svg" width="100%" alt="Four-phase workflow. After setup, an existing failure goes through evidence capture; a new capability goes straight to research. Research-only work ends with a host-only report. A passing gate and current authorization allow a trial. Verification leads to acceptance; refutation returns to research."></a>
 
 ### What each phase leaves behind
 
@@ -149,19 +149,15 @@ None are required. The skill falls back to source, documentation, and web search
 - `graft` and `lei` for indexed source and Linux mailing-list archives.
 - [Sashiko](https://github.com/sashiko-dev/sashiko) or [Boro](https://github.com/NVIDIA/boro) for optional patch review. Get approval for disclosure and spending; check findings against source or reproduction.
 
-## Achievements
-
-- **Qualcomm FastRPC:** [PR #393](https://github.com/qualcomm/fastrpc/pull/393) merged. It validates DSP-supplied buffer lengths.
-- **Linux device tree:** The Qualcomm maintainer [applied the SM6125 `reserved_mem1` fix](https://lore.kernel.org/linux-arm-msm/179416929229.628393.16390580991068177022.b4-ty@b4/) to reserve another 28 MiB for firmware. The [patch records](https://github.com/torvalds/linux/commit/0733c22353a775b2b48e13a396ae8434cb17dc7a) about one lockup per 59 MiB of buffered reads before the change and no lockups across 691 GiB on the same workload afterwards.
-
 ## Changelog
 
-- **2026-11-25**
-  - **Workflow diagram.** Show the research-only exit and keep verification in phase 3.
-  - **README and commands.** Use plainer language for setup, research, testing, and maintenance.
-  - **Examples.** Show a research-only prompt and a measured display result.
-  - **Achievements.** Link two contributions from porting work and state where each landed.
-  - **Expanded guide.** Restore the workflow rationale, installation example, phase outputs, and advice for adapting the skill to a port. Add the QEMU and SM6125 test evidence.
+- **2026-12-05**
+  - **Workflow diagram.** Show the two entry paths, the host-only exit, and what happens after an authorized trial in a full-width layout.
+  - **Boot and readback.** Validate the readback method, replay the last passing payload by hash, and distinguish a visible firmware menu from Linux entry and physical display output.
+  - **Research sources.** Check [linux-qclaptops](https://github.com/valpackett/linux-qclaptops) for relevant Qualcomm downstream patches.
+  - **Hardware evidence.** Distinguish probe, wake, charging, and driver readiness from the behavior actually exercised.
+  - **Dual-boot installs.** Verify stable partition identity, the effective firmware entry, the stock default, and rollback.
+  - **Host cleanup.** Reclaim space by sharing verified duplicate byte ranges without deleting cited evidence.
 
 Full history in [CHANGELOG.md](CHANGELOG.md).
 

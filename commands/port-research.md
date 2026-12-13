@@ -26,4 +26,4 @@ Return a plan with sources. Include:
 - The smallest first change that would produce a legible result, stated with its falsifier — the cheapest experiment whose result kills the plan either way. That probe is built before anything larger.
 - Any shared defect blocking the plan, with exact affected/fixed revisions, captured or proposed boundary reproduction clearly distinguished, and qualified advisory/CVE applicability. Record whether a candidate fix is submitted, accepted, merged or released rather than treating these as equivalent.
 
-Do not write the change in this command. The plan hands off to `/flash-gate` — carry its smallest first change and the falsifier there yourself before anything reaches the device; do not deliver the plan and wait.
+Do not write the change in this command. Carry the smallest first change and falsifier into `/flash-gate` yourself, within current authorization. A research-only request ends with the ranked plan and host-only gate report; it never advances to device access, staging, next-boot selection or reboot.

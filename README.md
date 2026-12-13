@@ -6,7 +6,7 @@
 
 An agent skill for bringing up mainline Linux on phones and tablets. A build, flash, and boot can take 5–10 minutes. Gather evidence before you spend a boot on a guess.
 
-**Contents:** [Why](#why-this-workflow) · [Install](#install) · [Requirements](#requirements) · [Update the skill](#updating) · [Workflow](#the-four-phases) · [Examples](#examples) · [Commands](#commands) · [Workspace](#recommended-folder-structure) · [Changelog](#changelog)
+**Contents:** [Why](#why-this-workflow) · [Install](#install) · [Requirements](#requirements) · [Update the skill](#updating) · [Workflow](#the-four-phases) · [Examples](#examples) · [Commands](#commands) · [Workspace](#recommended-folder-structure) · [Achievements](#achievements) · [Changelog](#changelog)
 
 ## Why this workflow
 
@@ -92,7 +92,7 @@ The agent moves to the next phase when its prerequisites are met. The operator c
 
 Widen the search after three refutations. A missing receipt does not refute the hypothesis. Verify reboot and runtime before retiring old deployments. Excluding userdata from a backup does not authorize erasing it.
 
-The skill originated in one real port — mainline Linux on a Xiaomi Mi A3, running NixOS on kernels 7.1 and 7.2 — and now incorporates lessons from other ports while keeping each measurement's scope explicit.
+The skill draws on mainline Linux bring-up across several devices on kernels 7.0+. Each measurement describes the configuration actually tested.
 
 ## Examples
 
@@ -103,6 +103,10 @@ The skill originated in one real port — mainline Linux on a Xiaomi Mi A3, runn
 **Display bring-up:** On one port, the desktop still rendered after seven minutes, but the backlit panel stayed black. Preventing the display clocks from being parked and keeping the power domain on restored visible output. That verified [firmware framebuffer output](SKILL.md#3-implement-only-with-a-promising-evidence-backed-hypothesis), not the native panel driver.
 
 **QEMU before a device boot:** One initramfs test used a missing root filesystem and a controlled interruption to exercise the log collector. It checked the collector's journal events and confirmed that both final snapshots succeeded. That tests the capture path, not the phone's hardware. Questions about real registers, wiring, or timing still need an authorized device test.
+
+**Boot trials:** A fresh output directory did not prevent a menu from selecting an old kernel and capture script. Before staging, freeze the selected loader, kernel, device tree, ordered initramfs files, arguments and trial identity in one manifest. Verify the selected files again after transfer. A loader checkpoint proves the loader got that far, not that Linux started.
+
+**Suspend and resume:** All 18 health checks passed after wake, but a restarted sensor service hid a lost subscription. Holding the subscription open exposed the crash. After the fix, the same process delivered 606 accelerometer samples without a new request. The system resumed, but the hardware counters still showed no deep sleep.
 
 ## Commands
 
@@ -149,15 +153,20 @@ None are required. The skill falls back to source, documentation, and web search
 - `graft` and `lei` for indexed source and Linux mailing-list archives.
 - [Sashiko](https://github.com/sashiko-dev/sashiko) or [Boro](https://github.com/NVIDIA/boro) for optional patch review. Get approval for disclosure and spending; check findings against source or reproduction.
 
+## Achievements
+
+- **Qualcomm FastRPC:** [PR #393](https://github.com/qualcomm/fastrpc/pull/393) merged. It validates buffer lengths supplied by the DSP before advancing the read cursor.
+- **Linux device tree:** [The SM6125 fix](https://github.com/torvalds/linux/commit/0733c22353a775b2b48e13a396ae8434cb17dc7a) reached mainline. Reserving another 28 MiB for firmware took the same buffered-read workload from about one lockup per 59 MiB to none across 691 GiB.
+- **Linux display clocks:** The Qualcomm maintainer [applied the clock fix](https://marc.info/?l=linux-clk&m=179642741050375&w=2) and the clock maintainers [merged it into `clk-next`](https://marc.info/?l=linux-clk&m=179699975071050&w=2). It keeps driver registration from parking the display clock while firmware scanout still needs it.
+
 ## Changelog
 
-- **2026-12-05**
-  - **Workflow diagram.** Show the two entry paths, the host-only exit, and what happens after an authorized trial in a full-width layout.
-  - **Boot and readback.** Validate the readback method, replay the last passing payload by hash, and distinguish a visible firmware menu from Linux entry and physical display output.
-  - **Research sources.** Check [linux-qclaptops](https://github.com/valpackett/linux-qclaptops) for relevant Qualcomm downstream patches.
-  - **Hardware evidence.** Distinguish probe, wake, charging, and driver readiness from the behavior actually exercised.
-  - **Dual-boot installs.** Verify stable partition identity, the effective firmware entry, the stock default, and rollback.
-  - **Host cleanup.** Reclaim space by sharing verified duplicate byte ranges without deleting cited evidence.
+- **2026-12-13**
+  - **Boot trials.** Pin the selected payload and trial identity, verify readback and keep research-only work off the device.
+  - **Hardware evidence.** Check DMA mappings, DSP memory placement, register transactions, charging transitions and acoustic output.
+  - **Suspend and recovery.** Trace wake ordering, test surviving clients and measure hardware residency independently.
+  - **Updates and cleanup.** Verify patch targets and merged device trees, protect boot entries and reconcile receipts before retrying.
+  - **Achievements.** Link three accepted contributions and distinguish subsystem merges from mainline.
 
 Full history in [CHANGELOG.md](CHANGELOG.md).
 

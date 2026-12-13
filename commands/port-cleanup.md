@@ -47,6 +47,8 @@ Clean only the host workspace. For cleanup on the phone, follow the phase 3 gate
 
 6. **Verify.**
 
+   - **Reconcile before retrying:** if reporting fails, compare completed operations with the approved plan and verify the resulting files before repeating anything. One parser counted a summary as another operation; all 5,741 ordered receipts and 507/507 hashes matched without replay. Shared extents are not independent backups.
+
    - **References:** re-sweep every removed path — zero live hits; a hit now is a failed evidence step: reinstate from the store or record the loss plainly. Kept `LATEST-*` and result links resolve; every flake input and lock entry resolves to an existing tree.
    - **Builds:** flake eval/check proves inputs, pins and package definitions resolve — state what eval does not prove; build-reachable removals require building the consuming package (or the operator's named target), never a full image unless asked.
    - **State:** the run's tree changes — manifest rows, ignore rules, tracked deletions, relocations — are committed before the report; a cleanup that leaves the working tree dirty has half-executed itself.

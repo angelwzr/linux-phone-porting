@@ -13,6 +13,8 @@ Follow `SKILL.md` phase 3 for authorization, physical limits, one-variable tests
 
 **Safety precondition for every experiment, not just a flash:** apply the skill's scoped authorization, pause, private-calibration and protection gates. For physical output, record limits with units, duration, stop conditions and final safe state; verify enforcement on the actual path. A passing hypothesis gate cannot authorize bypassing limits, increasing stress without proven observability, using guessed calibration or wiping excluded userdata.
 
+**Delivery gate:** before staging, apply SKILL.md's immutable per-trial manifest, selected executable-graph closure and replay-state rules; after authorized staging, require selected-path readback before selection/reboot. Any mismatch or unknown blocks the attempt. Apply its receipt-boundary rule before calling an outcome a refutation. For research-only requests this is a host-only gate report, never authorization to access, stage or reboot the device.
+
 Answer all six questions before any device write. If any check fails, stop before writing.
 
 1. **What is the hypothesis?** State it as a falsifiable sentence — what is broken, why this change addresses it, and what the device will do differently if it is right.
